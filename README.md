@@ -1,63 +1,41 @@
+<h1 align="center">Restaurantto Web</h1>
+<h3 align="center">Angular front end for a restaurant management and point-of-sale system</h3>
+
 <p align="center">
-  <img src="https://restaurantto-pdv.vercel.app/assets/logo.svg" alt="Logo do Restaurantto" width="100" height="100"/>
+  <img src="https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white" alt="Angular" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/RxJS-B7178C?style=for-the-badge&logo=reactivex&logoColor=white" alt="RxJS" />
 </p>
 
-<h1 align="center">Restaurantto - a solução completa para seu restaurante!</h1>
-<h3 align="center">Versão Web - Front-end<h3>
-<br>
+Web client for Restaurantto, a management system for restaurants and snack bars. It has a public home page and an admin area for staff, stock (ingredients, suppliers, data sheets) and cash control (expenses, revenues, finance groups). Demo: [restaurantto-pdv.vercel.app](https://restaurantto-pdv.vercel.app/).
 
-<p align='center'>
-  <a href="https://restaurantto-pdv.vercel.app/">Site (Demo)</a>
-</p>
+The back end is [Restaurantto-Server](https://github.com/HenriqueCosta05/Restaurantto-Server).
 
-<br>
+**Status:** in development.
 
-O Restauranto nasceu da necessidade de automatizar processos em restaurantes e lanchonetes. Este sistema de gerenciamento foi projetado especificamente para atender às demandas desse setor, aumentando a produtividade de todos os envolvidos no restaurante: desde o chefe de cozinha, que cria e disponibiliza as receitas no cardápio, até o cliente, que pode acessar o menu digital e fazer pedidos diretamente pelo sistema.
+## How it works
 
-## ⚗️ Tecnologias empregadas e funcionalidades
+![Views call domain use cases and an HTTP client that reaches Restaurantto Server with a JWT](.github/assets/app-layers.svg)
 
-### Tecnologias
+The code under `src/app` is split into `domain` (use cases, DTOs, validation), `infra` (HTTP and security), `presentation` (views), `security` (route guard and token interceptor) and `shared`.
 
-- [Angular 19](https://angular.dev/)
-- [PWA (Em Breve!!)](https://angular.dev/ecosystem/service-workers/getting-started)
-- [TailwindCSS](https://tailwindcss.com/)
-- [Cypress (Em Breve!!)](https://www.cypress.io/)
-- [RxJS](https://rxjs.dev/)
-- [Axios](https://axios-http.com/)
+## Running locally
 
-### Funcionalidades
+Requires Node.js 22.22+, 24.15+ or 26+. Start [Restaurantto-Server](https://github.com/HenriqueCosta05/Restaurantto-Server) on port 8081 first; the API address is set in `src/app/shared/constants.ts`.
 
-- [x] Componentes reutilizáveis, permitindo uma maior flexibilidade e fluidez na construção de páginas.
-- [x] Angular Router, permitindo um gerenciamento eficiente das rotas da aplicação.
-- [x] Estruturação de uma arquitetura limpa, empregando boas práticas de desenvolvimento de software aplicadas ao Angular.
-- [x] Segurança no intercâmbio de informações no sistema, separando-as entre diferentes atores e suas respectivas responsabilidades.
-- [x] Responsividade e acessibilidade, permitindo a usuários de diferentes dispositivos acessarem a plataforma de forma fácil e eficiente.
-- [x] Sistema rápido, performático e eficiente.
-
-### Ícones
-
-- [Iconify](https://iconify.design) - um compilado de ícones de diferentes provedores em um site unificado! [🔍Icônes](https://icones.netlify.app/).
-- [@iconify/tailwind](https://docs.iconify.design/usage/css/tailwind/) - Ícones CSS.
-
-## ⚙ Pré-requisitos
-
-- [Node.js](https://nodejs.org/en/)
-- Docker (opcional): <https://www.docker.com/>
-
-```
-  git clone https://github.com/HenriqueCosta05/Restaurantto-Web
-```
-
-### Instalar dependências
-
-```
-  npm install
-```
-
-### Executar o projeto
-
-```
+```bash
+git clone https://github.com/HenriqueCosta05/Restaurantto-Web
+cd Restaurantto-Web
+npm install
 npm run dev
 ```
 
----
+The app runs on http://localhost:4200. Other scripts: `npm run build`, `npm run test:headless`, `npm run lint`.
+
+## Planned
+
+- Progressive Web App support
+- Cypress end-to-end tests
+
+Icons come from [Iconify](https://iconify.design).
